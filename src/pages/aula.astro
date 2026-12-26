@@ -12,21 +12,12 @@ import Footer from "@/components/footer.astro";
   <Footer />
 </Layout>
 
-<script is:inline>
-  document.querySelectorAll('#main-nav a').forEach((a) =>
-    a.addEventListener("click", (e) => {
-      e.stopImmediatePropagation();
-      e.preventDefault();
-      location.href = "/" + a.getAttribute("href");
-    }, true));
-</script>
-
 <script>
   import { collection, doc, getDocs, addDoc, updateDoc, increment, query, where, orderBy, serverTimestamp } from "firebase/firestore";
   import { db } from "../firebase";
   import { el, fecha } from "../scripts/util";
 
-  const lista = document.getElementById("entradas")!;
+  let lista: HTMLElement;
   const campo = "w-full bg-[#141414] border border-[#ffffff20] rounded-lg p-2 text-sm";
   const boton = "border border-[#ffffff30] rounded-full px-4 py-2 text-sm";
 
@@ -151,7 +142,14 @@ import Footer from "@/components/footer.astro";
     return art;
   }
 
-  getDocs(query(collection(db, "posts"), orderBy("fecha", "desc")))
+  document.addEventListener("astro:page-load", () => {
+    const caja = document.getElementById("entradas");
+    if (!caja) return;
+    lista = caja;
+    cargar();
+  });
+
+  const cargar = () => getDocs(query(collection(db, "posts"), orderBy("fecha", "desc")))
     .then((s) => {
       lista.replaceChildren(...s.docs.map((d) => entrada(d.id, d.data())));
       if (s.empty) lista.textContent = "Todavía no hay publicaciones.";

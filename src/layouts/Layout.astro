@@ -1,4 +1,6 @@
 ---
+import { ClientRouter } from "astro:transitions";
+
 interface Props {
   title: string;
 }
@@ -26,6 +28,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       type="font/woff2"
       crossorigin="anonymous"
     />
+    <ClientRouter />
   </head>
   <body class="bg-[--background] sm:px-28 lg:px-20 px-9">
     <slot />

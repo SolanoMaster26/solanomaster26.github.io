@@ -16,6 +16,7 @@ const { html, nombres } = Astro.props;
 const { pagina } = Astro.params;
 const banner = (mis.banners as Record<string, string>)[pagina!];
 const cuerpo = String(html)
+  .replace(/<script/g, "<script data-astro-rerun")
   .replace(/(src|href)="uploads\//g, '$1="/uploads/')
   .replace(/href="index\.html/g, 'href="/')
   .replace(/href="([\w-]+)\.html/g, 'href="/$1');
@@ -34,15 +35,6 @@ const cuerpo = String(html)
   </section>
   <Footer />
 </Layout>
-
-<script is:inline>
-  document.querySelectorAll('#main-nav a').forEach((a) =>
-    a.addEventListener("click", (e) => {
-      e.stopImmediatePropagation();
-      e.preventDefault();
-      location.href = "/" + a.getAttribute("href");
-    }, true));
-</script>
 
 <style is:global>
   .contenido h1 { font-size: 3rem; font-weight: 500; margin-bottom: 1.5rem; }

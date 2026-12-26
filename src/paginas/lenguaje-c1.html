@@ -72,7 +72,7 @@ int main() {
 </div>
 
 <script>
-document.addEventListener("DOMContentLoaded", function() {
+(function() {
     const codeElement = document.querySelector("#codeBlock");
 
     // Detecta el lenguaje a partir del contenido del código
@@ -91,7 +91,7 @@ document.addEventListener("DOMContentLoaded", function() {
 
     // Resaltar el código con Prism.js después de agregar la clase de lenguaje
     Prism.highlightElement(codeElement);
-});
+})();
 </script>
 
 

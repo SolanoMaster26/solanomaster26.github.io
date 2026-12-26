@@ -97,7 +97,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       <div class="flex flex-col items-center lg:items-start space-y-6">
         <div class="w-full max-w-xs">
           {video || lista ? (
-            <div id="mini-yt" class="rounded-xl overflow-hidden bg-[#141414] border border-[#ffffff10]">
+            <div id="mini-yt" transition:persist="musica" class="rounded-xl overflow-hidden bg-[#141414] border border-[#ffffff10]">
               <iframe
                 id="mini-yt-video"
                 src={`https://www.youtube.com/embed/${video ?? "videoseries"}?${lista ? `list=${lista}&` : ""}enablejsapi=1&playsinline=1`}
@@ -117,6 +117,7 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
             </div>
           ) : (
             <iframe
+              transition:persist="musica"
               style="border-radius:12px; border:0;"
               src={spotify}
               title="Música"
@@ -141,13 +142,16 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 </footer>
 
 <script>
-  const caja = document.getElementById("mini-yt");
-  if (caja) {
+  // Se ejecuta en cada página, pero cada reproductor se prepara una sola vez
+  function iniciarMusica() {
+    const caja = document.getElementById("mini-yt");
+    if (!caja || caja.dataset.iniciado) return;
+    caja.dataset.iniciado = "1";
     const titulo = document.getElementById("mini-yt-titulo")!;
     const play = caja.querySelector<HTMLButtonElement>('[data-accion="play"]')!;
     const w = window as any;
 
-    w.onYouTubeIframeAPIReady = () => {
+    const crear = () => {
       let listo = false;
       const reproductor = new w.YT.Player("mini-yt-video", {
         events: {
@@ -172,8 +176,12 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       );
     };
 
+    if (w.YT?.Player) return crear();
+    w.onYouTubeIframeAPIReady = crear;
     const api = document.createElement("script");
     api.src = "https://www.youtube.com/iframe_api";
     document.head.appendChild(api);
   }
+
+  document.addEventListener("astro:page-load", iniciarMusica);
 </script>
