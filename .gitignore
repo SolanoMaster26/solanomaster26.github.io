@@ -25,3 +25,14 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+_respaldo/
+para-subir/
+*.zip
+*.exe
+build/
+*.spec
+
+COSITAS.md
+Iniciar.cmd
+descargar_fotos_v2.py
