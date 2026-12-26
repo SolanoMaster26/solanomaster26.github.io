@@ -5,9 +5,9 @@ import Footer from "@/components/footer.astro";
 ---
 <Layout title="Aula">
   <Nav />
-  <section class="py-12 md:pt-32 text-[var(--white)] max-w-2xl mx-auto">
+  <section class="py-12 md:pt-32 text-[var(--white)] max-w-5xl mx-auto">
     <h1 class="text-4xl font-medium mb-8">Aula</h1>
-    <div id="entradas" class="space-y-8"><p>Cargando...</p></div>
+    <div id="entradas" class="divide-y divide-[#ffffff30]"><p>Cargando...</p></div>
   </section>
   <Footer />
 </Layout>
@@ -84,16 +84,10 @@ import Footer from "@/components/footer.astro";
   }
 
   function entrada(id: string, p: any) {
-    const art = el("article", "rounded-2xl border border-[#ffffff15] p-5 space-y-4",
+    const cuerpo = el("div", "min-w-0 space-y-4",
       el("h2", "text-2xl text-[var(--sec)]", p.titulo),
       el("small", "block opacity-60", fecha(p.fecha)));
-    if (p.imagen?.startsWith("https://")) {
-      const img = el("img", "rounded-xl max-w-full") as HTMLImageElement;
-      img.src = p.imagen;
-      img.alt = "";
-      art.append(img);
-    }
-    art.append(contenido(p.texto));
+    cuerpo.append(contenido(p.texto));
 
     let likes = p.likes ?? 0;
     const like = el("button", boton, `♥ ${likes}`) as HTMLButtonElement;
@@ -137,8 +131,18 @@ import Footer from "@/components/footer.astro";
       enviar.disabled = false;
     };
 
-    art.append(like, caja, form);
+    cuerpo.append(like, caja, form);
     comentarios(id, caja).catch(() => caja.append(el("p", "text-sm", "No se pudieron cargar los comentarios.")));
+    // Imagen a la izquierda y texto a la derecha (en el celular, una arriba de otra)
+    const art = el("article", "py-10 first:pt-0");
+    if (p.imagen?.startsWith("https://")) {
+      art.classList.add("grid", "gap-6", "md:grid-cols-[320px_minmax(0,1fr)]", "items-start");
+      const img = el("img", "rounded-xl w-full") as HTMLImageElement;
+      img.src = p.imagen;
+      img.alt = "";
+      art.append(img);
+    }
+    art.append(cuerpo);
     return art;
   }
 
