@@ -33,13 +33,12 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
   <body class="bg-[--background] sm:px-28 lg:px-20 px-9">
     <slot />
     <script is:inline>
-      // Dentro de la vista "En vivo" del editor, los enlaces se abren ahí mismo
-      if (window.self !== window.top) {
-        document.addEventListener("click", (e) => {
-          const a = e.target.closest("a[target=_blank]");
-          if (a && a.origin === location.origin) a.target = "_self";
-        }, true);
-      }
+      // Las páginas del sitio se abren en la misma pestaña (así no se corta la música).
+      // Los enlaces externos y los archivos siguen abriendo en una pestaña nueva.
+      document.addEventListener("click", (e) => {
+        const a = e.target.closest("a[target=_blank]");
+        if (a && a.origin === location.origin && !/\.\w+$/.test(a.pathname)) a.target = "_self";
+      }, true);
     </script>
   </body>
 </html>
