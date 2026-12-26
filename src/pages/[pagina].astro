@@ -1,0 +1,57 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/nav.astro";
+import Footer from "@/components/footer.astro";
+import mis from "@/mis-cosas.json";
+
+export function getStaticPaths() {
+  const archivos = import.meta.glob("../paginas/*.html", { query: "?raw", import: "default", eager: true });
+  const nombres = Object.keys(archivos).map((r) => r.split("/").pop()!.replace(".html", ""));
+  return Object.entries(archivos).map(([ruta, html], i) => ({
+    params: { pagina: nombres[i] },
+    props: { html, nombres },
+  }));
+}
+const { html, nombres } = Astro.props;
+const { pagina } = Astro.params;
+const banner = (mis.banners as Record<string, string>)[pagina!];
+const cuerpo = String(html)
+  .replace(/(src|href)="uploads\//g, '$1="/uploads/')
+  .replace(/href="index\.html/g, 'href="/')
+  .replace(/href="([\w-]+)\.html/g, 'href="/$1');
+---
+<Layout title={pagina}>
+  <Nav />
+  <section class="py-12 md:pt-32 text-[var(--white)]">
+    {banner && <img src={banner} alt="" class="max-w-5xl w-full mx-auto rounded-2xl mb-8 max-h-[360px] object-cover block" />}
+    <div class="contenido max-w-5xl mx-auto" set:html={cuerpo} />
+    <div class="max-w-5xl mx-auto flex flex-wrap gap-2 pt-12">
+      {nombres.map((n: string) => (
+        <a href={`/${n}`} class="border border-[var(--white-icon-tr)] rounded-full px-4 py-2 text-sm text-[var(--white-icon)] bg-[#1414149c] hover:text-white">{n.replaceAll("-", " ")}</a>
+      ))}
+    </div>
+  </section>
+  <Footer />
+</Layout>
+
+<script is:inline>
+  document.querySelectorAll('#main-nav a').forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      location.href = "/" + a.getAttribute("href");
+    }, true));
+</script>
+
+<style is:global>
+  .contenido h1 { font-size: 3rem; font-weight: 500; margin-bottom: 1.5rem; }
+  .contenido h2 { font-size: 1.5rem; color: var(--sec); margin: 1.5rem 0 1rem; }
+  .contenido h3, .contenido h4 { font-size: 1.25rem; margin: 1rem 0; }
+  .contenido p, .contenido li { color: var(--white-icon); margin-bottom: .75rem; }
+  .contenido a { color: var(--sec); }
+  .contenido img { max-width: 100%; height: auto; border-radius: 1rem; margin: 0 auto 1rem; }
+  .contenido iframe { max-width: 100%; border-radius: 1rem; }
+  .contenido hr { border-color: #ffffff10; margin: 2rem 0; }
+  .contenido table { display: block; overflow-x: auto; }
+  .contenido td { padding: .5rem; vertical-align: top; }
+</style>

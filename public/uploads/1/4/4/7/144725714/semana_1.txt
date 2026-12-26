@@ -1,0 +1,28 @@
+SEMANA 1
+
+**Paso 1: Abrir la imagen**
+1. Abre Adobe Photoshop CS6.
+2. Ve a "Archivo" en la barra de menú y selecciona "Abrir" para cargar la imagen que deseas retocar.
+
+**Paso 2: Duplicar la capa**
+1. En el panel de capas (si no está visible, ve a "Ventana" > "Capas"), haz clic derecho en la capa de la imagen y selecciona "Duplicar capa". Esto creará una copia de seguridad de la imagen original en caso de que necesites volver atrás en algún momento.
+
+**Paso 3: Limpieza general**
+1. Selecciona la herramienta "Parche" o "Pincel corrector" en la barra de herramientas (debajo de la herramienta de selección).
+2. Utiliza estas herramientas para eliminar manchas, arrugas u otras imperfecciones en la piel. Simplemente haz clic y arrastra sobre las áreas que deseas corregir. Photoshop se encargará de rellenarlas de manera inteligente.
+3. Utiliza la herramienta "Tampón de clonar" para corregir áreas más complicadas. Al igual que con las herramientas anteriores, simplemente haz clic y arrastra para clonar áreas adyacentes y cubrir las imperfecciones.
+4. Ajusta la opacidad de la capa si es necesario para que las correcciones se vean más naturales.
+
+**Paso 4: Aplicar maquillaje**
+1. Crea una nueva capa haciendo clic en el icono de "Crear una nueva capa" en el panel de capas.
+2. Selecciona la herramienta "Pincel" en la barra de herramientas y elige un color de piel similar al tono de la persona en la fotografía.
+3. Ajusta la opacidad del pincel según lo desees y comienza a aplicar el maquillaje en las áreas deseadas, como los labios, los ojos o las mejillas. Puedes aumentar la opacidad para una cobertura más completa o disminuirla para un aspecto más sutil.
+4. Si deseas aplicar sombras o resaltar ciertas áreas, cambia el color del pincel según sea necesario y continúa aplicando.
+5. Utiliza la herramienta "Difuminar" para suavizar los bordes del maquillaje y mezclarlo con la piel de manera más natural.
+6. Experimenta con diferentes técnicas y ajustes hasta obtener el aspecto deseado.
+
+**Paso 5: Finalizar**
+1. Una vez que estés satisfecho con los cambios, guarda tu imagen haciendo clic en "Archivo" > "Guardar como" y selecciona el formato deseado (recomendado: JPEG para compartir en línea).
+2. Asegúrate de guardar la imagen original y la versión editada por separado para poder volver atrás si es necesario.
+
+¡Y eso es todo! Ahora has completado con éxito la limpieza general y la aplicación de maquillaje en tu fotografía utilizando Adobe Photoshop CS6.

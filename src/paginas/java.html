@@ -1,0 +1,209 @@
+<h1>Java</h1>
+<div>
+<div>
+<div>
+<div>
+<div>
+<h2>ESTRUCTURA Y EXPLICACION DE JAVA </h2>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/5d5f1dcf-05cd-438f-9279-e185a7523ee1.jpg?1694997864"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/379198047-772118327934020-5536748984931816568-n_orig.gif"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<div><strong><font>import java.util.Scanner;<br/><br/>public class Calculadora {<br/>    public static void main(String[] args) {<br/>        Scanner scanner = new Scanner(System.in);<br/><br/>        System.out.print("Ingrese el primer número: ");<br/>        double num1 = scanner.nextDouble();<br/><br/>        System.out.print("Ingrese el segundo número: ");<br/>        double num2 = scanner.nextDouble();<br/><br/>        System.out.print("Ingrese la operación (+, -, *, /): ");<br/>        char operacion = scanner.next().charAt(0);<br/><br/>        double resultado = 0;<br/>        switch (operacion) {<br/>            case '+':<br/>                resultado = num1 + num2;<br/>                break;<br/>            case '-':<br/>                resultado = num1 - num2;<br/>                break;<br/>            case '*':<br/>                resultado = num1 * num2;<br/>                break;<br/>            case '/':<br/>                if (num2 != 0) {<br/>                    resultado = num1 / num2;<br/>                } else {<br/>                    System.out.println("Error: División por cero.");<br/>                    return;<br/>                }<br/>                break;<br/>            default:<br/>                System.out.println("Operación no válida.");<br/>                return;<br/>        }<br/><br/>        System.out.println("El resultado es: " + resultado);<br/>    }<br/>}</font></strong></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<h2><font>public class NumerosPrimos {<br/>    public static void main(String[] args) {<br/>        for (int i = 2; i &lt;= 100; i++) {<br/>            if (esPrimo(i)) {<br/>                System.out.print(i + " ");<br/>            }<br/>        }<br/>    }<br/><br/>    public static boolean esPrimo(int numero) {<br/>        if (numero &lt;= 1) {<br/>            return false;<br/>        }<br/>        for (int i = 2; i &lt;= Math.sqrt(numero); i++) {<br/>            if (numero % i == 0) {<br/>                return false;<br/>            }<br/>        }<br/>        return true;<br/>    }<br/>}</font><br/></h2>
+<div><div></div>
+<hr/>
+<div></div></div>
+<h2><font>import java.util.Scanner;<br/>import java.util.Arrays;<br/><br/>public class OrdenarArray {<br/>    public static void main(String[] args) {<br/>        Scanner scanner = new Scanner(System.in);<br/>        int[] numeros = new int[5];<br/><br/>        System.out.println("Ingrese 5 números:");<br/><br/>        for (int i = 0; i &lt; numeros.length; i++) {<br/>            System.out.print("Número " + (i + 1) + ": ");<br/>            numeros[i] = scanner.nextInt();<br/>        }<br/><br/>        Arrays.sort(numeros);<br/><br/>        System.out.println("Números ordenados en orden ascendente:");<br/>        for (int num : numeros) {<br/>            System.out.print(num + " ");<br/>        }<br/>    }<br/>}</font><br/></h2>
+<div><div></div>
+<hr/>
+<div></div></div>
+<h2>HOLAMUNDO</h2>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/1_orig.png"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<h2>OPERACIONES</h2>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/editor/7557.png?1694029440"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<h2>IF Y ELSE (1 Y 2)</h2>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/2.png?1695088298"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/3.png?1695088335"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<h2>CICLO FOR</h2>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/4_orig.png"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<h2>CICLO DO WHILE</h2>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/5.png?1695088463"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<h2><span>SUSECION DE FIBONACCI</span></h2>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/6.png?1695088548"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<h2>ARRAYS O ARREGLOS</h2>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/7.png?1695088845"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<h2>PIEDRA, PAPEL Y TIJERA CON CONDICIONES</h2>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/8.png?1695184573"/>
+</a>
+<div></div>
+</div></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/9.png?1695184581"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<h2>ARRAYS O ARREGLOS</h2>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/10_orig.png"/>
+</a>
+<div></div>
+</div></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/11.png?1695195600"/>
+</a>
+<div></div>
+</div></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/12.png?1695195641"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<h2>JUEGO DE ADIVINANZA OPTION PANE</h2>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/juego.png?1695844746"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<h2>DATOS PRIMITIVOS</h2>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/captura-de-pantalla-2023-09-27-131628.png?1695842319"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<h2>INGRESAR DATOS POR CONSOLA</h2>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/moschinmo.png?1695843654"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<h2>OPTIONPANE </h2>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/sadsadsa.png?1695844303"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<h2>DESPEDIDA </h2>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/dasdasdas_orig.png"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+</div>
+</div>
+</div>
+</div>
+</div>

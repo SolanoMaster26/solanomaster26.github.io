@@ -1,0 +1,241 @@
+<h1>Lenguaje C</h1>
+<div>
+<div>
+<div>
+<div>
+<div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<div><font><strong>ESTRUCTURA Y EXPLICACION DE LA ESTRUCTURA DE C</strong></font></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/1-kjbbsev15vqpa4qrfi0lsa_orig.png"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<div><font><strong>Carrito de Compras o Menú de Compras (Nuevo Método)</strong></font><br/></div>
+<div><div id="314963093498732143"><pre data-text="
+#include &lt;stdio.h&gt;
+int main() {
+    int opcion, cantidad;
+    float total=0;
+    printf('=== Menu de Supermercado ===\n');
+    printf('1. Carne de cerdo - Q50.00/kg\n');
+    printf('2. Carne de res - Q60.00/kg\n');
+    printf('3. Carne de pollo - Q40.00/kg\n');
+    printf('4. Cereal mi granjita - Q30.00/caja\n');
+    printf('5. Cerveza moza - Q25.00/lata\n');
+    printf('6. Filete de pescado - Q45.00/kg\n');
+    printf('7. Calcular total y salir\n');
+    while(1){
+        printf('\\nSelecciona un producto (1 - 6) ');
+        scanf('%d', &amp;opcion);
+        if(opcion == 6){
+            break;
+        }
+        printf('Cantidad: ');
+        scanf('%d', &amp;cantidad);
+        switch (opcion){
+            case 1: total += cantidad * 50.00; break;
+            case 2: total += cantidad * 60.00; break;
+            case 3: total += cantidad * 40.00; break;
+            case 4: total += cantidad * 30.00; break;
+            case 5: total += cantidad * 25.00; break;
+            case 6: total += cantidad * 45.00; break;
+            default: printf('Opcion invalida\\n');
+        }
+    }
+    printf('\\nTotal a pagar: Q.%.2f\\n', total);
+    return 0;
+}
+"></pre>
+
+</div>
+</div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<div><font><strong>Realiza los primeros 5 ejercicios de este enlace en el programa GDB Compiler</strong></font></div>
+<div><div></div>
+<a href="https://www.aprendoencasa.com/ejercicios-programacion-en-c/">
+<span>Presiona Aqui</span>
+</a>
+<div></div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<div><font><strong> SISTEMA BANCARIO (Se hace de último)</strong></font></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/b1_orig.png"/>
+</a>
+<div></div>
+</div></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/b2_orig.png"/>
+</a>
+<div></div>
+</div></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/b3_orig.png"/>
+</a>
+<div></div>
+</div></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/b4_orig.png"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<div><font><strong>PROGRAMA CONTADOR</strong></font></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/captura-de-pantalla-2025-02-16-203834_orig.png"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<div><font><strong>DECLARANDO CONSTANTES</strong></font></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/eqwewq.png?1708953401"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<div><font><strong>MENU BÁSICO DE RESTAURANTE CON FACTURACIÓN</strong></font></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/1.png?1707747214"/>
+</a>
+<div></div>
+</div></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/2_orig.png"/>
+</a>
+<div></div>
+</div></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/3.png?1707747225"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<div><font><strong>SUMA, RESTA, MULTIPLICACION, DIVISION DE NUMEROS ENTEROS</strong></font></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/suma_orig.png"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<div><font><strong>OPERADORES ARITMETICOS</strong></font></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/suma2.png?1694990729"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/suma3.png?1694990721"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<div><font><strong>OPERADORES CONDICIONALES</strong></font></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/cond.png?1694992272"/>
+</a>
+<div></div>
+</div></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/captura-de-pantalla-44.png?1694992397"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<h2>DIRECTIVAS DEL PREPROCESADOR</h2>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/direct1.png?1694992604"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/direct2.png?1694992614"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<h2>VARIABLES</h2>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/variables.png?1694994132"/>
+</a>
+<div></div>
+</div></div>
+<div><div></div>
+<hr/>
+<div></div></div>
+<h2>AHORCADO</h2>
+<div><div></div>
+<hr/>
+<div></div></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/0012.png?1696254596"/>
+</a>
+<div></div>
+</div></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/0013.png?1696254669"/>
+</a>
+<div></div>
+</div></div>
+<div><div>
+<a>
+<img alt="Picture" src="uploads/1/4/4/7/144725714/published/0014.png?1696254729"/>
+</a>
+<div></div>
+</div></div>
+</div>
+</div>
+</div>
+</div>
+</div>

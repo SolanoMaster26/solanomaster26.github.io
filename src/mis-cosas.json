@@ -1,0 +1,31 @@
+{
+  "musica": "",
+  "banners": {
+    "python": "",
+    "java": "",
+    "lenguaje-c1": "",
+    "html5": "",
+    "microsoft-excel": "",
+    "pseint": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg8rDLD4k1jENqZJgSVGnE_putU6GXsNCGehiWZO1YP_4Ram8sGEPbw6H0sjp8u3iNZfBcSJOSviUJEm9P-dk51yIBertVUmWg8Kce7Y2hDujcWG4TnzLFL1Wqc-ChLUnfjzZC-Ohp-44gm/s1600/flow-multi.gif",
+    "lenguaje-c": "",
+    "pascal": "",
+    "excel-avanzado": "",
+    "evaluaciones": "",
+    "descargas": "",
+    "videos": ""
+  },
+  "mosaicos": {
+    "python": "https://www.twilio.com/content/dam/twilio-com/global/en/blog/legacy/2016/http-requests-in-python-3-html/header.gif",
+    "java": "https://media0.giphy.com/media/xT9IgzoKnwFNmISR8I/giphy.gif?cid=ecf05e47nuzfq2r3zofqr04ludq6ccnluo7y1yf2te3koz17&ep=v1_gifs_related&rid=giphy.gif&ct=g",
+    "lenguaje-c1": "https://media.tenor.com/-BjTGPdDJNAAAAAj/cpp-cplusplus.gif",
+    "html5": "https://cdn.dribbble.com/userupload/34256528/file/original-0870f6c339c4bcffbb9666ff95f282c1.gif",
+    "microsoft-excel": "https://media.tenor.com/I4VSWV0zOE0AAAAM/spreadsheet-google-sheet.gif",
+    "pseint": "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg8rDLD4k1jENqZJgSVGnE_putU6GXsNCGehiWZO1YP_4Ram8sGEPbw6H0sjp8u3iNZfBcSJOSviUJEm9P-dk51yIBertVUmWg8Kce7Y2hDujcWG4TnzLFL1Wqc-ChLUnfjzZC-Ohp-44gm/s1600/flow-multi.gif",
+    "lenguaje-c": "https://raw.githubusercontent.com/gist/vininjr/d29bb07bdadb41e4b0923bc8fa748b1a/raw/88f20c9d749d756be63f22b09f3c4ac570bc5101/programming.gif",
+    "pascal": "https://i.imgur.com/lNI4Ncc.gif",
+    "excel-avanzado": "https://media.tenor.com/EhamUI-_pjIAAAAM/excel-microsoft.gif",
+    "evaluaciones": "https://media.tenor.com/SHKKviBv_N8AAAAM/work-sad.gif",
+    "descargas": "https://media.tenor.com/40RSTQMiDIYAAAAM/uploading-downloading.gif",
+    "videos": "https://i.pinimg.com/originals/43/3d/83/433d83f7e481f35245f8c6bb7c7591d8.gif"
+  }
+}

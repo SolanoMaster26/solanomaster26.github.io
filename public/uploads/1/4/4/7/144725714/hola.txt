@@ -1,0 +1,22 @@
+Recorte y composición de imágenes:
+Abre Photoshop CS6 y carga las dos imágenes que deseas utilizar.
+Selecciona la herramienta "Lazo" o "Varita mágica" de la barra de herramientas, dependiendo de la forma del elemento que deseas recortar.
+Utiliza la herramienta seleccionada para rodear el elemento que deseas recortar en la primera imagen.
+Una vez que el elemento esté seleccionado, haz clic derecho dentro de la selección y elige "Cortar".
+Cambia a la segunda imagen donde deseas colocar el elemento recortado.
+Haz clic en el menú "Editar" y selecciona "Pegar". El elemento recortado debería aparecer en la nueva imagen como una capa separada.
+Utiliza la herramienta de transformación (Ctrl+T en Windows o Cmd+T en Mac) para ajustar el tamaño y la posición del elemento dentro de la nueva imagen.
+Cuando estés satisfecho con la composición, haz clic en el botón de confirmación en la barra de opciones o presiona "Enter" para aplicar los cambios.
+Ajustes básicos de color y contraste:
+Abre una imagen en Photoshop CS6.
+Ve al menú "Imagen" y selecciona "Ajustes". Aquí encontrarás opciones como "Brillo/Contraste", "Niveles" y "Curvas".
+Experimenta con cada opción ajustando los controles deslizantes. Por ejemplo, puedes aumentar el brillo, el contraste o ajustar los niveles de color.
+Observa cómo afectan estos ajustes a la apariencia de la imagen y cómo puedes mejorarla según tus preferencias.
+Una vez que estés satisfecho con los ajustes, guarda la imagen modificada.
+Creación de texto con efectos:
+Selecciona la herramienta de texto en la barra de herramientas (parece una "T").
+Haz clic en la imagen donde deseas agregar el texto y escribe tu texto.
+Selecciona el texto y ajusta la fuente, tamaño y color utilizando las opciones en la barra de opciones en la parte superior.
+Para agregar efectos al texto, ve al panel "Capas" y haz doble clic en la capa de texto para abrir el panel de estilos de capa.
+En el panel de estilos de capa, puedes agregar efectos como sombra, resplandor exterior, bisel y relieve, entre otros. Haz clic en cada efecto para personalizar sus configuraciones.
+Una vez que estés satisfecho con el aspecto del texto, haz clic en "Aceptar" para aplicar los efectos.

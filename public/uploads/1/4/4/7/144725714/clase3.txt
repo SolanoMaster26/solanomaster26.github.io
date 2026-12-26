@@ -1,0 +1,48 @@
+**Paso 1: Abrir la imagen**
+1. Abre Photoshop CS6.
+2. Haz clic en "Archivo" en la barra de menú y selecciona "Abrir". Elige la foto que deseas retocar y haz clic en "Abrir".
+
+**Paso 2: Duplicar la capa**
+1. Ve al panel de capas (si no está visible, ve a "Ventana" > "Capas").
+2. Haz clic derecho en la capa de la imagen y selecciona "Duplicar capa".
+
+**Paso 3: Limpieza general**
+1. Selecciona la herramienta "Parche" en la barra de herramientas (se parece a un vendaje).
+2. Haz clic y arrastra sobre las manchas o imperfecciones que deseas eliminaPaso 1: Abre las imágenes
+Abre las dos imágenes en Photoshop CS6: la imagen original con el rostro que deseas reemplazar y la imagen con el nuevo rostro que quieres colocar.
+
+Paso 2: Selecciona el rostro
+Usa la herramienta "Lazo" o "Lazo Poligonal" para seleccionar el rostro en la imagen que quieres reemplazar. Asegúrate de seleccionar el rostro completo, incluyendo la piel alrededor y cualquier cabello que pueda estar presente.
+
+Paso 3: Copia y pega
+Una vez que hayas seleccionado el rostro, cópialo usando "Ctrl + C" (o "Cmd + C" en Mac) y pégalo en la imagen con el nuevo rostro usando "Ctrl + V" (o "Cmd + V" en Mac").
+
+Paso 4: Ajusta el tamaño y la posición
+Usa la herramienta "Transformar" (Ctrl + T o Cmd + T) para ajustar el tamaño y la posición del rostro pegado para que coincida con el rostro original en la otra imagen. Mantén presionada la tecla Shift mientras arrastras las esquinas para mantener la proporción.
+
+Paso 5: Haz ajustes
+Puede que necesites hacer algunos ajustes para que el rostro pegado se mezcle mejor con la imagen original. Utiliza herramientas como "Herramienta de clonación" para retocar los bordes y suavizar cualquier transición abrupta entre el nuevo rostro y el fondo.
+
+Paso 6: Ajusta el color y la luminosidad
+Usa ajustes de color y luminosidad como "Hue/Saturation" (Hue/Saturación), "Brightness/Contrast" (Brillo/Contraste) o "Curves" (Curvas) para que el nuevo rostro se integre mejor con el resto de la imagen en términos de tono y color.
+
+Paso 7: Refina los detalles
+Finalmente, refina los detalles finos como los ojos, la boca y otras características faciales utilizando herramientas de retoque como "Pincel de clonación", "Pincel corrector" o "Pincel de historia".
+
+Paso 8: Guarda tu trabajo
+Una vez que estés satisfecho con el resultado, guarda tu trabajo en el formato deseado.
+
+Recuerda practicar y experimentar con diferentes técnicas para mejorar tus habilidades en Photoshop CS6. Este tutorial proporciona una introducción básica, pero hay muchas más herramientas y técnicas avanzadas que puedes explorar para obtener resultados aún mejores.r. Photoshop las corregirá automáticamente.
+
+**Paso 4: Aplicar maquillaje**
+1. Haz clic en el icono de "Crear una nueva capa" en el panel de capas.
+2. Selecciona la herramienta "Pincel" en la barra de herramientas y elige un color de piel similar al de la persona en la foto.
+3. Haz clic y arrastra sobre los labios, mejillas u otras áreas donde desees aplicar maquillaje.
+4. Ajusta la opacidad del pincel si el maquillaje parece demasiado intenso.
+5. Si cometes un error, utiliza la herramienta "Deshacer" en la barra de menú o presiona "Ctrl + Z" (Windows) o "Cmd + Z" (Mac) para deshacer el último paso.
+
+**Paso 5: Guardar**
+1. Cuando estés satisfecho con los cambios, guarda tu imagen haciendo clic en "Archivo" > "Guardar como".
+2. Elige un nombre y una ubicación para tu archivo, luego haz clic en "Guardar".
+
+¡Eso es todo! Ahora has terminado de limpiar y maquillar tu fotografía en Photoshop CS6.

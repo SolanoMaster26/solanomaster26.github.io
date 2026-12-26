@@ -1,0 +1,24 @@
+Fotomontaje de Doble Exposición:
+
+Abre dos imágenes en Photoshop.
+Coloca la imagen principal en la capa inferior y la segunda imagen en la capa superior.
+Ajusta la opacidad de la capa superior para que ambas imágenes sean visibles.
+Utiliza una herramienta de selección (como la herramienta de lazo) para seleccionar la parte de la segunda imagen que deseas mostrar.
+Haz clic en la máscara de capa en la parte inferior del panel Capas para crear una máscara de capa basada en la selección.
+Ajusta la opacidad de la capa superior según sea necesario para lograr el efecto deseado.
+Fotomontaje de Clonación:
+
+Abre una imagen en Photoshop.
+Selecciona la herramienta de clonación (tecla "S" en el teclado).
+Mantén presionada la tecla Alt y haz clic en una parte de la imagen que desees clonar.
+Luego, suelta Alt y pinta sobre la parte de la imagen que deseas cubrir con el clon.
+Puedes ajustar el tamaño del pincel y la opacidad según sea necesario para que el clonado sea más preciso.
+Repite este proceso para clonar otras partes de la imagen si es necesario.
+Fotomontaje con Texto y Efectos:
+
+Abre una imagen en Photoshop.
+Selecciona la herramienta de texto (tecla "T" en el teclado).
+Haz clic en la imagen y escribe el texto que deseas agregar.
+Selecciona la capa de texto en el panel Capas y aplica efectos como sombras, resplandores o contornos desde el menú de capa en la parte superior.
+Experimenta con diferentes fuentes, tamaños y colores para el texto hasta que estés satisfecho con el resultado.
+Si lo deseas, puedes agregar formas o elementos gráficos adicionales para complementar el diseño.
