@@ -1,0 +1,108 @@
+---
+import Layout from "@/layouts/Layout.astro";
+---
+<Layout title="Admin">
+  <main class="py-10 text-[var(--white)] max-w-2xl mx-auto space-y-6">
+    <h1 class="text-3xl">Administrar el aula</h1>
+    <button id="entrar" type="button">Entrar con Google</button>
+    <p id="estado"></p>
+    <div id="panel" hidden class="space-y-6">
+      <form id="nueva" class="space-y-3">
+        <input name="titulo" placeholder="Título" required maxlength="150" />
+        <textarea name="texto" placeholder="Escribe aquí" rows="6" required></textarea>
+        <input name="imagen" type="url" placeholder="Enlace de una imagen (opcional)" />
+        <button>Publicar</button>
+      </form>
+      <h2 class="text-2xl">Comentarios por aprobar</h2>
+      <div id="pendientes" class="space-y-3"></div>
+      <h2 class="text-2xl">Publicaciones</h2>
+      <div id="publicadas" class="space-y-3"></div>
+    </div>
+  </main>
+</Layout>
+
+<style is:global>
+  main input, main textarea { width: 100%; background: #141414; color: #fff; border: 1px solid #ffffff30; border-radius: .5rem; padding: .6rem; }
+  main button { border: 1px solid #ffffff40; border-radius: 999px; padding: .4rem 1.2rem; cursor: pointer; margin-right: .5rem; color: #fff; }
+  main .tarjeta { border: 1px solid #ffffff15; border-radius: 1rem; padding: 1rem; }
+</style>
+
+<script>
+  import { getAuth, GoogleAuthProvider, signInWithPopup, onAuthStateChanged } from "firebase/auth";
+  import { collection, doc, getDoc, getDocs, setDoc, addDoc, updateDoc, deleteDoc, query, where, orderBy, serverTimestamp } from "firebase/firestore";
+  import { app, db } from "../firebase";
+  import { el, fecha } from "../scripts/util";
+
+  const auth = getAuth(app);
+  const $ = (id: string) => document.getElementById(id)!;
+  const estado = $("estado");
+  const error = (e: any) => (estado.textContent = `Error: ${e.code ?? e.message}`);
+
+  $("entrar").onclick = () => signInWithPopup(auth, new GoogleAuthProvider()).catch(error);
+
+  function boton(texto: string, accion: () => Promise<unknown>) {
+    const b = el("button", "", texto) as HTMLButtonElement;
+    b.type = "button";
+    b.onclick = () => accion().then(cargar).catch(error);
+    return b;
+  }
+
+  async function cargar() {
+    const posts = await getDocs(query(collection(db, "posts"), orderBy("fecha", "desc")));
+    const pendientes: Node[] = [];
+    const publicadas: Node[] = [];
+    for (const p of posts.docs) {
+      const col = collection(db, "posts", p.id, "comentarios");
+      const sin = await getDocs(query(col, where("aprobado", "==", false)));
+      sin.forEach((c) => pendientes.push(el("div", "tarjeta",
+        el("small", "block opacity-60", `En: ${p.data().titulo}`),
+        el("strong", "block", c.data().nombre),
+        el("p", "whitespace-pre-line break-words mb-2", c.data().texto),
+        boton("Aprobar", () => updateDoc(c.ref, { aprobado: true })),
+        boton("Borrar", () => deleteDoc(c.ref)))));
+
+      publicadas.push(el("div", "tarjeta",
+        el("p", "mb-2", `${p.data().titulo} · ${fecha(p.data().fecha)} · ♥ ${p.data().likes ?? 0}`),
+        boton("Borrar publicación", async () => {
+          if (!confirm("¿Borrar la publicación y sus comentarios?")) return;
+          const todos = await getDocs(col);
+          await Promise.all(todos.docs.map((c) => deleteDoc(c.ref)));
+          await deleteDoc(p.ref);
+        })));
+    }
+    $("pendientes").replaceChildren(...(pendientes.length ? pendientes : ["No hay ninguno."]));
+    $("publicadas").replaceChildren(...publicadas);
+  }
+
+  const form = $("nueva") as HTMLFormElement;
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(form)) as Record<string, string>;
+    const b = form.querySelector("button")!;
+    b.disabled = true;
+    try {
+      await addDoc(collection(db, "posts"), { titulo: d.titulo, texto: d.texto, imagen: d.imagen, likes: 0, fecha: serverTimestamp() });
+      form.reset();
+      estado.textContent = "Publicado.";
+      await cargar();
+    } catch (err) {
+      error(err);
+    }
+    b.disabled = false;
+  };
+
+  onAuthStateChanged(auth, async (u) => {
+    if (!u) return;
+    $("entrar").hidden = true;
+    estado.textContent = `Entraste como ${u.email}`;
+    try {
+      // Crea el contador del boton de like del pie de pagina (solo deja hacerlo al dueño)
+      const contador = doc(db, "likes", "counter");
+      if (!(await getDoc(contador)).exists()) await setDoc(contador, { likes: 0 });
+      await cargar();
+      $("panel").hidden = false;
+    } catch (e: any) {
+      estado.textContent = e.code === "permission-denied" ? `${u.email} no tiene permiso. Revisa el correo en las reglas.` : `Error: ${e.code ?? e.message}`;
+    }
+  });
+</script>

@@ -1,14 +1,15 @@
 import { initializeApp } from 'firebase/app';
 import { getFirestore } from 'firebase/firestore';
 
+// Datos publicos de la app web. La proteccion la dan las reglas de Firestore.
 const firebaseConfig = {
-  apiKey: import.meta.env.PUBLIC_FIREBASE_API_KEY,
-  authDomain: import.meta.env.PUBLIC_FIREBASE_AUTH_DOMAIN,
-  projectId: import.meta.env.PUBLIC_FIREBASE_PROJECT_ID,
-  storageBucket: import.meta.env.PUBLIC_FIREBASE_STORAGE_BUCKET,
-  messagingSenderId: import.meta.env.PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
-  appId: import.meta.env.PUBLIC_FIREBASE_APP_ID,
+  apiKey: "AIzaSyA7Td8ycgGV9XO88xME2O21CndDZRKKzS4",
+  authDomain: "blog-solano.firebaseapp.com",
+  projectId: "blog-solano",
+  storageBucket: "blog-solano.firebasestorage.app",
+  messagingSenderId: "640468014180",
+  appId: "1:640468014180:web:7b28356a1ddc7a3b937b71",
 };
 
-const app = initializeApp(firebaseConfig);
+export const app = initializeApp(firebaseConfig);
 export const db = getFirestore(app);

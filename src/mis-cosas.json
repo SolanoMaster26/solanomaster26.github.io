@@ -1,5 +1,5 @@
 {
-  "musica": "",
+  "musica": "https://music.youtube.com/playlist?list=PLHIOiiC_5dWE&si=zDcazFb4F3z85MLp&drli=1",
   "banners": {
     "python": "",
     "java": "",
@@ -15,6 +15,7 @@
     "videos": ""
   },
   "mosaicos": {
+    "aula": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSdcwQYSGufhuo5G5D9aiVHB4PPFpVTP7TSSuHRjZIIGQ&s=10",
     "python": "https://www.twilio.com/content/dam/twilio-com/global/en/blog/legacy/2016/http-requests-in-python-3-html/header.gif",
     "java": "https://media0.giphy.com/media/xT9IgzoKnwFNmISR8I/giphy.gif?cid=ecf05e47nuzfq2r3zofqr04ludq6ccnluo7y1yf2te3koz17&ep=v1_gifs_related&rid=giphy.gif&ct=g",
     "lenguaje-c1": "https://media.tenor.com/-BjTGPdDJNAAAAAj/cpp-cplusplus.gif",
@@ -27,5 +28,6 @@
     "evaluaciones": "https://media.tenor.com/SHKKviBv_N8AAAAM/work-sad.gif",
     "descargas": "https://media.tenor.com/40RSTQMiDIYAAAAM/uploading-downloading.gif",
     "videos": "https://i.pinimg.com/originals/43/3d/83/433d83f7e481f35245f8c6bb7c7591d8.gif"
-  }
+  },
+  "saludo": "Hola, soy el Ing. César Solano"
 }

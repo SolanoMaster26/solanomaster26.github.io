@@ -1,0 +1,160 @@
+---
+import Layout from "@/layouts/Layout.astro";
+import Nav from "@/components/nav.astro";
+import Footer from "@/components/footer.astro";
+---
+<Layout title="Aula">
+  <Nav />
+  <section class="py-12 md:pt-32 text-[var(--white)] max-w-2xl mx-auto">
+    <h1 class="text-4xl font-medium mb-8">Aula</h1>
+    <div id="entradas" class="space-y-8"><p>Cargando...</p></div>
+  </section>
+  <Footer />
+</Layout>
+
+<script is:inline>
+  document.querySelectorAll('#main-nav a').forEach((a) =>
+    a.addEventListener("click", (e) => {
+      e.stopImmediatePropagation();
+      e.preventDefault();
+      location.href = "/" + a.getAttribute("href");
+    }, true));
+</script>
+
+<script>
+  import { collection, doc, getDocs, addDoc, updateDoc, increment, query, where, orderBy, serverTimestamp } from "firebase/firestore";
+  import { db } from "../firebase";
+  import { el, fecha } from "../scripts/util";
+
+  const lista = document.getElementById("entradas")!;
+  const campo = "w-full bg-[#141414] border border-[#ffffff20] rounded-lg p-2 text-sm";
+  const boton = "border border-[#ffffff30] rounded-full px-4 py-2 text-sm";
+
+  const leer = (k: string) => { try { return localStorage.getItem(k); } catch { return null; } };
+  const guardar = (k: string) => { try { localStorage.setItem(k, "1"); } catch {} };
+
+  async function comentarios(id: string, caja: HTMLElement) {
+    const s = await getDocs(query(collection(db, "posts", id, "comentarios"), where("aprobado", "==", true)));
+    s.docs
+      .map((d) => d.data())
+      .sort((a, b) => (a.fecha?.seconds ?? 0) - (b.fecha?.seconds ?? 0))
+      .forEach((c) => caja.append(el("div", "border-l-2 border-[var(--sec)] pl-3 mb-3",
+        el("strong", "text-sm", c.nombre), el("p", "text-sm whitespace-pre-line break-words", c.texto))));
+  }
+
+  // Un enlace solo en su renglón se muestra como video o imagen
+  function medio(url: string) {
+    const yt = url.match(/(?:youtube\.com\/(?:watch\?(?:\S*&)?v=|shorts\/|live\/|embed\/)|youtu\.be\/)([\w-]{11})/);
+    const drive = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/);
+    if (yt || drive) {
+      const marco = el("iframe", "w-full aspect-video rounded-xl border-0") as HTMLIFrameElement;
+      marco.src = yt ? `https://www.youtube.com/embed/${yt[1]}` : `https://drive.google.com/file/d/${drive![1]}/preview`;
+      marco.allow = "encrypted-media; picture-in-picture; fullscreen";
+      return marco;
+    }
+    if (/\.(mp4|webm)(\?|$)/i.test(url)) {
+      const v = el("video", "w-full rounded-xl") as HTMLVideoElement;
+      v.src = url;
+      v.controls = true;
+      return v;
+    }
+    const img = el("img", "rounded-xl max-w-full mx-auto") as HTMLImageElement;
+    img.alt = "";
+    img.onerror = () => {
+      const a = el("a", "block underline break-all text-[var(--sec)]", url) as HTMLAnchorElement;
+      a.href = url;
+      a.target = "_blank";
+      a.rel = "noopener";
+      img.replaceWith(a);
+    };
+    img.src = url;
+    return img;
+  }
+
+  function contenido(texto: string) {
+    const caja = el("div", "space-y-3");
+    let parrafo: string[] = [];
+    const cerrar = () => {
+      const t = parrafo.join("\n").trim();
+      if (t) caja.append(el("p", "whitespace-pre-line break-words", t));
+      parrafo = [];
+    };
+    for (const linea of String(texto ?? "").split("\n")) {
+      const url = linea.trim();
+      if (!/^https:\/\/\S+$/.test(url)) {
+        parrafo.push(linea);
+        continue;
+      }
+      cerrar();
+      caja.append(medio(url));
+    }
+    cerrar();
+    return caja;
+  }
+
+  function entrada(id: string, p: any) {
+    const art = el("article", "rounded-2xl border border-[#ffffff15] p-5 space-y-4",
+      el("h2", "text-2xl text-[var(--sec)]", p.titulo),
+      el("small", "block opacity-60", fecha(p.fecha)));
+    if (p.imagen?.startsWith("https://")) {
+      const img = el("img", "rounded-xl max-w-full") as HTMLImageElement;
+      img.src = p.imagen;
+      img.alt = "";
+      art.append(img);
+    }
+    art.append(contenido(p.texto));
+
+    let likes = p.likes ?? 0;
+    const like = el("button", boton, `♥ ${likes}`) as HTMLButtonElement;
+    like.disabled = leer(`like-${id}`) === "1";
+    like.onclick = async () => {
+      like.disabled = true;
+      try {
+        await updateDoc(doc(db, "posts", id), { likes: increment(1) });
+        like.textContent = `♥ ${++likes}`;
+        guardar(`like-${id}`);
+      } catch {
+        like.disabled = false;
+      }
+    };
+
+    const caja = el("div", "");
+    const nombre = el("input", campo) as HTMLInputElement;
+    nombre.placeholder = "Tu nombre";
+    nombre.maxLength = 40;
+    nombre.required = true;
+    const texto = el("textarea", campo) as HTMLTextAreaElement;
+    texto.placeholder = "Tu comentario";
+    texto.maxLength = 500;
+    texto.required = true;
+    const aviso = el("p", "text-sm opacity-70");
+    const enviar = el("button", boton, "Comentar") as HTMLButtonElement;
+    const form = el("form", "space-y-2", nombre, texto, enviar, aviso) as HTMLFormElement;
+    form.onsubmit = async (e) => {
+      e.preventDefault();
+      if (!nombre.value.trim() || !texto.value.trim()) return;
+      enviar.disabled = true;
+      try {
+        await addDoc(collection(db, "posts", id, "comentarios"), {
+          nombre: nombre.value.trim(), texto: texto.value.trim(), fecha: serverTimestamp(), aprobado: false,
+        });
+        texto.value = "";
+        aviso.textContent = "Enviado. Aparecerá cuando el maestro lo apruebe.";
+      } catch {
+        aviso.textContent = "No se pudo enviar. Intenta otra vez.";
+      }
+      enviar.disabled = false;
+    };
+
+    art.append(like, caja, form);
+    comentarios(id, caja).catch(() => caja.append(el("p", "text-sm", "No se pudieron cargar los comentarios.")));
+    return art;
+  }
+
+  getDocs(query(collection(db, "posts"), orderBy("fecha", "desc")))
+    .then((s) => {
+      lista.replaceChildren(...s.docs.map((d) => entrada(d.id, d.data())));
+      if (s.empty) lista.textContent = "Todavía no hay publicaciones.";
+    })
+    .catch((e) => (lista.textContent = `No se pudo cargar (${e.code ?? e.message}).`));
+</script>

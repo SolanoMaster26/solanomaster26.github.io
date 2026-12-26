@@ -6,10 +6,9 @@ import mis from "../mis-cosas.json";
 const yt = mis.musica.trim();
 const lista = yt.match(/[?&]list=([\w-]+)/)?.[1];
 const video = yt.match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([\w-]{11})/)?.[1];
-const musica = video
-  ? `https://www.youtube.com/embed/${video}${lista ? `?list=${lista}` : ""}`
-  : lista && `https://www.youtube.com/embed/videoseries?list=${lista}`;
-const currentYear = new Date().getFullYear();
+const sp = yt.match(/open\.spotify\.com\/(?:intl-\w+\/)?(playlist|album|track)\/(\w+)/);
+const spotify = `https://open.spotify.com/embed/${sp ? `${sp[1]}/${sp[2]}` : "playlist/37i9dQZF1DXcBWIGoYBM5M"}?theme=0`;
+const currentYear = Math.max(2027, new Date().getFullYear());
 const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
@@ -97,16 +96,34 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
 
       <div class="flex flex-col items-center lg:items-start space-y-6">
         <div class="w-full max-w-xs">
-          {musica ? (
-            <iframe src={musica} title="Música" class="w-full h-40 rounded-xl border-0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
+          {video || lista ? (
+            <div id="mini-yt" class="rounded-xl overflow-hidden bg-[#141414] border border-[#ffffff10]">
+              <iframe
+                id="mini-yt-video"
+                src={`https://www.youtube.com/embed/${video ?? "videoseries"}?${lista ? `list=${lista}&` : ""}enablejsapi=1&playsinline=1`}
+                title="Música"
+                class="w-full border-0 block"
+                height="200"
+                allow="autoplay; encrypted-media; picture-in-picture"
+                referrerpolicy="strict-origin-when-cross-origin"></iframe>
+              <div class="p-3 text-center">
+                <p id="mini-yt-titulo" class="text-sm text-white truncate">Mi playlist</p>
+                <div class="flex justify-center items-center gap-6 pt-2 text-white">
+                  <button type="button" data-accion="anterior" aria-label="Anterior">&#9198;&#65038;</button>
+                  <button type="button" data-accion="play" aria-label="Reproducir o pausar" class="w-10 h-10 rounded-full bg-white text-black">&#9654;&#65038;</button>
+                  <button type="button" data-accion="siguiente" aria-label="Siguiente">&#9197;&#65038;</button>
+                </div>
+              </div>
+            </div>
           ) : (
-          <iframe
-            style="border-radius:12px; border:0;"
-            src="https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM5M?utm_source=generator&theme=0"
-            class="w-full h-40"
-            allowfullscreen=""
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-            loading="lazy"></iframe>
+            <iframe
+              style="border-radius:12px; border:0;"
+              src={spotify}
+              title="Música"
+              class="w-full h-40"
+              allowfullscreen
+              allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+              loading="lazy"></iframe>
           )}
         </div>
       </div>
@@ -116,9 +133,47 @@ const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
       <p class="text-center text-sm text-[var(--white-icon)] space-y-2">
         <!-- If you are using this template, by MIT License you can't remove the copyright notice -->
         <span class="block sm:inline"
-          >Copyright © {currentYear} César Solano. All rights reserved by <a target="_blank" class="text-[var(--white-icon)] hover:text-[var(--white)] transition duration-300 ease-in-out" href="https://github.com/Gothsec" target="_blank">Andres Hernandez</a> <br> Distributed by <a target="_blank" class="text-[var(--white-icon)] hover:text-[var(--white)] transition duration-300 ease-in-out" href="https://themewagon.com" target="_blank">ThemeWagon</a></span
+          >Copyright © {currentYear} César Solano. <br> All Rights Reserved by SolanoMasterDev</span
         >
       </p>
     </div>
   </div>
 </footer>
+
+<script>
+  const caja = document.getElementById("mini-yt");
+  if (caja) {
+    const titulo = document.getElementById("mini-yt-titulo")!;
+    const play = caja.querySelector<HTMLButtonElement>('[data-accion="play"]')!;
+    const w = window as any;
+
+    w.onYouTubeIframeAPIReady = () => {
+      let listo = false;
+      const reproductor = new w.YT.Player("mini-yt-video", {
+        events: {
+          onReady: () => (listo = true),
+          onError: (e: any) => (titulo.textContent = `YouTube no la deja sonar (error ${e.data})`),
+          onStateChange: (e: any) => {
+            play.innerHTML = e.data === 1 ? "&#9208;&#65038;" : "&#9654;&#65038;";
+            titulo.textContent = reproductor.getVideoData().title || "Mi playlist";
+          },
+        },
+      });
+
+      caja.querySelectorAll<HTMLButtonElement>("[data-accion]").forEach((boton) =>
+        boton.addEventListener("click", () => {
+          if (!listo) return;
+          const accion = boton.dataset.accion;
+          if (accion === "anterior") reproductor.previousVideo();
+          else if (accion === "siguiente") reproductor.nextVideo();
+          else if (reproductor.getPlayerState() === 1) reproductor.pauseVideo();
+          else reproductor.playVideo();
+        }),
+      );
+    };
+
+    const api = document.createElement("script");
+    api.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(api);
+  }
+</script>
